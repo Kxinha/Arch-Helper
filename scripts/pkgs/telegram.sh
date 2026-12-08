@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Telegram Desktop"
 
-if confirm "Instalar telegram-desktop?"; then
+if confirm "Install telegram-desktop?"; then
   pacman_install telegram-desktop
 fi

@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "PrismLauncher"
 
-if confirm "Instalar prismlauncher?"; then
+if confirm "Install prismlauncher?"; then
   pacman_install prismlauncher
 fi

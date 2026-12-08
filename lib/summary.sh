@@ -30,9 +30,9 @@ _truncate() {
 
 _yesno_cmd() {
   if cmd_exists "$1"; then
-    printf 'sim'
+    printf 'yes'
   else
-    printf 'nao'
+    printf 'no'
   fi
 }
 
@@ -40,7 +40,7 @@ _mount_summary() {
   local target="$1"
   local line
   line="$(_quick "findmnt -nro SOURCE,FSTYPE,TARGET '$target' | head -n 1")"
-  [[ -n "$line" ]] && printf '%s' "$line" || printf 'nao montado'
+  [[ -n "$line" ]] && printf '%s' "$line" || printf 'not mounted'
 }
 
 summary_system() {
@@ -64,7 +64,7 @@ summary_boot() {
   elif findmnt -rn /efi >/dev/null 2>&1; then
     efi="$(_mount_summary /efi)"
   else
-    efi="EFI nao montado"
+    efi="EFI not mounted"
   fi
   if [[ -d /boot/grub ]]; then
     loader="GRUB"
@@ -82,10 +82,10 @@ summary_boot() {
 
 summary_disk() {
   local root inode fstab
-  root="$(_quick "df -hT / | awk 'NR==2 {print \$2 \":\" \$4 \"/\" \$3 \" usado \" \$6}'")"
+  root="$(_quick "df -hT / | awk 'NR==2 {print \$2 \":\" \$4 \"/\" \$3 \" used \" \$6}'")"
   inode="$(_quick "df -ih / | awk 'NR==2 {print \"inode \" \$5}'")"
   fstab="$(_quick "awk 'NF && \$1 !~ /^#/ {count++} END {print count + 0}' /etc/fstab")"
-  printf '%s | %s | fstab %s entradas' "${root:-df n/a}" "${inode:-inode n/a}" "${fstab:-0}"
+  printf '%s | %s | fstab %s entries' "${root:-df n/a}" "${inode:-inode n/a}" "${fstab:-0}"
 }
 
 summary_packages() {
@@ -99,7 +99,7 @@ summary_packages() {
   deps="$({ pacman -Qqd 2>/dev/null || true; } | _count_lines)"
   orphans="$({ pacman -Qdtq 2>/dev/null || true; } | _count_lines)"
   foreign="$({ pacman -Qqm 2>/dev/null || true; } | _count_lines)"
-  printf 'total %s | explicitos %s | deps %s | orfaos %s | foreign/AUR %s' "$total" "$explicit" "$deps" "$orphans" "$foreign"
+  printf 'total %s | explicit %s | deps %s | orphans %s | foreign/AUR %s' "$total" "$explicit" "$deps" "$orphans" "$foreign"
 }
 
 summary_flatpak_aur() {
@@ -126,9 +126,9 @@ summary_kernel_nvidia() {
     nvpkg="$({ pacman -Qq 2>/dev/null | grep -Ei '(^|-)nvidia($|-)' || true; } | _count_lines)"
   fi
   if lsmod 2>/dev/null | awk '{print $1}' | grep -qx nvidia; then
-    module="modulo sim"
+    module="module loaded"
   else
-    module="modulo nao"
+    module="module not loaded"
   fi
   smi="$(_quick "nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -n 1")"
   [[ -n "$smi" ]] || smi="nvidia-smi n/a"
@@ -154,7 +154,7 @@ summary_network() {
   dns="$(_quick "resolvectl dns 2>/dev/null | awk -F': ' 'NF > 1 && \$2 != \"\" {print \$2; exit}'")"
   [[ -n "$dns" ]] || dns="$(_quick "awk '/^nameserver/ {print \$2; exit}' /etc/resolv.conf")"
   nm="$(_quick "nmcli -t -f STATE general 2>/dev/null | head -n 1")"
-  printf 'IP %s | rota %s | DNS %s | NM %s' "${ipaddr:-n/a}" "${route:-n/a}" "${dns:-n/a}" "${nm:-n/a}"
+  printf 'IP %s | route %s | DNS %s | NM %s' "${ipaddr:-n/a}" "${route:-n/a}" "${dns:-n/a}" "${nm:-n/a}"
 }
 
 summary_boot_perf() {
@@ -204,12 +204,12 @@ _efi_short() {
   elif findmnt -rn /efi >/dev/null 2>&1; then
     printf '/efi'
   else
-    printf 'nao montado'
+    printf 'not mounted'
   fi
 }
 
 _root_usage_short() {
-  _quick "df -h / | awk 'NR==2 {print \$5 \" de \" \$2}'"
+  _quick "df -h / | awk 'NR==2 {print \$5 \" of \" \$2}'"
 }
 
 _boot_time_short() {
@@ -235,8 +235,8 @@ _service_enabled_active_short() {
   active="$(systemctl is-active "$service" 2>/dev/null || true)"
 
   case "$enabled" in
-    enabled) enabled="hab" ;;
-    disabled) enabled="des" ;;
+    enabled) enabled="enabled" ;;
+    disabled) enabled="disabled" ;;
     masked) enabled="mask" ;;
     static) enabled="static" ;;
     *) enabled="n/a" ;;
@@ -305,18 +305,18 @@ summary_compact_lines() {
   gpu="$(_gpu_short)"
 
   panel_line "Host: ${host:-n/a}    Kernel: $kernel    Uptime: $uptime"
-  panel_line "Sessao: ${session}/Plasma $plasma    IP: ${ip:-n/a} (${route:-sem rota})"
+  panel_line "Session: ${session}/Plasma $plasma    IP: ${ip:-n/a} (${route:-no route})"
   panel_line "IPv6 local: $(_truncate "$ipv6" 70)"
-  panel_line "Disco /: ${disk:-n/a}    Pacotes: $total    AUR/foreign: $foreign    Orfaos: $orphans"
-  panel_line "Discos detectados: $(_truncate "$disks" 68)"
-  panel_line "Boot: $bootloader    EFI: $efi    Tempo: $boot_time"
-  panel_line "Servicos: NM:$(_service_short NetworkManager.service) SDDM:$(_service_short sddm.service) FW:$(_service_short firewalld.service) SSH:$(_service_enabled_active_short sshd.service)"
-  panel_line "Apps base: Flatpak:$flatpak Yay:$yay Paru:$paru"
+  panel_line "Disk /: ${disk:-n/a}    Packages: $total    AUR/foreign: $foreign    Orphans: $orphans"
+  panel_line "Detected disks: $(_truncate "$disks" 68)"
+  panel_line "Boot: $bootloader    EFI: $efi    Boot time: $boot_time"
+  panel_line "Services: NM:$(_service_short NetworkManager.service) SDDM:$(_service_short sddm.service) FW:$(_service_short firewalld.service) SSH:$(_service_enabled_active_short sshd.service)"
+  panel_line "Base apps: Flatpak:$flatpak Yay:$yay Paru:$paru"
   panel_line "GPU: $(_truncate "$gpu" 70)"
 }
 
 print_compact_summary() {
-  panel_top "RESUMO DESTE SISTEMA"
+  panel_top "SYSTEM SUMMARY"
   summary_compact_lines
   panel_bottom
 }

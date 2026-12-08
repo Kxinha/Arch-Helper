@@ -4,7 +4,7 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Diagnostico: Servicos criticos"
+title "Diagnostics: Critical services"
 
 services=(
   NetworkManager.service
@@ -16,7 +16,7 @@ services=(
   flatpak-system-helper.service
 )
 
-printf '%-32s %-12s %-12s\n' "Servico" "Ativo" "Habilitado"
+printf '%-32s %-12s %-12s\n' "Service" "Active" "Enabled"
 hr
 for service in "${services[@]}"; do
   active="$(systemctl is-active "$service" 2>/dev/null || true)"
@@ -24,5 +24,5 @@ for service in "${services[@]}"; do
   printf '%-32s %-12s %-12s\n' "$service" "${active:-n/a}" "${enabled:-n/a}"
 done
 
-section "Falhas systemd"
+section "Failed systemd units"
 systemctl --failed --no-pager || true

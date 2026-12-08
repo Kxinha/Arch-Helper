@@ -99,32 +99,32 @@ ok() {
 }
 
 warn() {
-  printf '%b[aviso]%b %s\n' "$YELLOW" "$RESET" "$*"
+  printf '%b[warn]%b %s\n' "$YELLOW" "$RESET" "$*"
 }
 
 fail() {
-  printf '%b[erro]%b %s\n' "$RED" "$RESET" "$*" >&2
+  printf '%b[error]%b %s\n' "$RED" "$RESET" "$*" >&2
 }
 
 pause() {
-  printf '\n%bPressione Enter para continuar...%b' "$MUTED" "$RESET"
+  printf '\n%bPress Enter to continue...%b' "$MUTED" "$RESET"
   read -r _
 }
 
 confirm() {
-  local prompt="${1:-Continuar?}"
+  local prompt="${1:-Continue?}"
   local answer
-  printf '%b%s [s/N]: %b' "$YELLOW" "$prompt" "$RESET"
+  printf '%b%s [y/N]: %b' "$YELLOW" "$prompt" "$RESET"
   if ! read -rsn1 answer; then
     answer=""
   fi
   printf '%s\n' "$answer"
-  [[ "$answer" == "s" || "$answer" == "S" || "$answer" == "sim" || "$answer" == "SIM" ]]
+  [[ "$answer" == "y" || "$answer" == "Y" ]]
 }
 
 confirm_phrase() {
   local phrase="$1"
-  local prompt="${2:-Digite \"$phrase\" para continuar}"
+  local prompt="${2:-Type \"$phrase\" to continue}"
   local answer
   printf '%b%s: %b' "$YELLOW" "$prompt" "$RESET"
   read -r answer
@@ -137,7 +137,7 @@ cmd_exists() {
 
 need_cmd() {
   if ! cmd_exists "$1"; then
-    fail "Comando obrigatorio nao encontrado: $1"
+    fail "Required command not found: $1"
     return 1
   fi
 }
@@ -159,52 +159,52 @@ command_description() {
   fi
 
   case "$first:$second:$third" in
-    pacman:-S:*) printf 'Instalar/atualizar pacotes pelo pacman' ;;
-    pacman:-Syu:*) printf 'Atualizar o sistema pelo pacman' ;;
-    pacman:-U:*) printf 'Instalar pacote local pelo pacman' ;;
-    flatpak:install:*) printf 'Instalar aplicativo Flatpak' ;;
-    flatpak:update:*) printf 'Atualizar aplicativos Flatpak' ;;
-    flatpak:uninstall:*) printf 'Remover runtimes Flatpak nao usados' ;;
-    firewall-cmd:*:*) printf 'Alterar regra do firewalld' ;;
-    ufw:*:*) printf 'Alterar regra do UFW' ;;
-    systemctl:enable:*) printf 'Habilitar/iniciar servico systemd' ;;
-    systemctl:restart:*) printf 'Reiniciar servico systemd' ;;
-    systemctl:reload:*) printf 'Recarregar servico systemd' ;;
-    nmcli:device:status) printf 'Mostrar dispositivos de rede no NetworkManager' ;;
-    nmcli:connection:show) printf 'Mostrar conexoes do NetworkManager' ;;
-    nmcli:connection:modify) printf 'Alterar perfil de rede no NetworkManager' ;;
-    nmcli:connection:down) printf 'Derrubar perfil de rede no NetworkManager' ;;
-    nmcli:connection:up) printf 'Subir perfil de rede no NetworkManager' ;;
-    zerotier-cli:join:*) printf 'Entrar em rede ZeroTier' ;;
-    git:clone:*) printf 'Clonar repositorio Git' ;;
-    git:-C:*) printf 'Atualizar repositorio Git existente' ;;
-    makepkg:*:*) printf 'Compilar/instalar pacote AUR' ;;
-    npm:i:*) printf 'Instalar pacote global pelo npm' ;;
-    npm:config:*) printf 'Configurar npm do usuario' ;;
-    wget:*:*) printf 'Baixar arquivo pela internet' ;;
-    curl:*:*) printf 'Baixar arquivo pela internet' ;;
-    tar:*:*) printf 'Extrair arquivo compactado' ;;
-    cp:*:*) printf 'Copiar arquivo/diretorio' ;;
-    rm:*:*) printf 'Remover arquivo/diretorio' ;;
-    mkdir:*:*) printf 'Criar diretorio' ;;
-    mount:*:*) printf 'Montar filesystem' ;;
-    umount:*:*) printf 'Desmontar filesystem' ;;
-    mkfs.btrfs:*:*) printf 'Formatar filesystem Btrfs' ;;
-    chown:*:*) printf 'Alterar dono/permissoes de arquivo' ;;
-    sed:*:*) printf 'Editar arquivo via sed' ;;
-    grub-install:*:*) printf 'Instalar GRUB na EFI' ;;
-    grub-mkconfig:*:*) printf 'Gerar configuracao do GRUB' ;;
-    virsh:*:*) printf 'Alterar configuracao libvirt' ;;
-    testparm:*:*) printf 'Validar configuracao Samba' ;;
-    smbpasswd:*:*) printf 'Configurar senha Samba' ;;
-    ntfsfix:*:*) printf 'Corrigir flags/estado de particao NTFS' ;;
-    faillock:*:*) printf 'Resetar bloqueio de login do usuario' ;;
-    woeusb:*:*) printf 'Gravar ISO Windows no dispositivo selecionado' ;;
-    sh:*:*) printf 'Executar script shell' ;;
-    du:*:*) printf 'Calcular tamanho de diretorios' ;;
-    find:*:*) printf 'Buscar arquivos no sistema' ;;
-    echo:*:*) printf 'Exibir texto no terminal' ;;
-    *) printf 'Executar comando' ;;
+    pacman:-S:*) printf 'Install/update packages with pacman' ;;
+    pacman:-Syu:*) printf 'Update the system with pacman' ;;
+    pacman:-U:*) printf 'Install a local package with pacman' ;;
+    flatpak:install:*) printf 'Install a Flatpak app' ;;
+    flatpak:update:*) printf 'Update Flatpak apps' ;;
+    flatpak:uninstall:*) printf 'Remove unused Flatpak runtimes' ;;
+    firewall-cmd:*:*) printf 'Change a firewalld rule' ;;
+    ufw:*:*) printf 'Change a UFW rule' ;;
+    systemctl:enable:*) printf 'Enable/start a systemd service' ;;
+    systemctl:restart:*) printf 'Restart a systemd service' ;;
+    systemctl:reload:*) printf 'Reload a systemd service' ;;
+    nmcli:device:status) printf 'Show network devices in NetworkManager' ;;
+    nmcli:connection:show) printf 'Show NetworkManager connections' ;;
+    nmcli:connection:modify) printf 'Change a NetworkManager connection profile' ;;
+    nmcli:connection:down) printf 'Bring a NetworkManager connection down' ;;
+    nmcli:connection:up) printf 'Bring a NetworkManager connection up' ;;
+    zerotier-cli:join:*) printf 'Join a ZeroTier network' ;;
+    git:clone:*) printf 'Clone a Git repository' ;;
+    git:-C:*) printf 'Update an existing Git repository' ;;
+    makepkg:*:*) printf 'Build/install an AUR package' ;;
+    npm:i:*) printf 'Install a global npm package' ;;
+    npm:config:*) printf 'Configure npm for the user' ;;
+    wget:*:*) printf 'Download a file from the internet' ;;
+    curl:*:*) printf 'Download a file from the internet' ;;
+    tar:*:*) printf 'Extract an archive' ;;
+    cp:*:*) printf 'Copy a file/directory' ;;
+    rm:*:*) printf 'Remove a file/directory' ;;
+    mkdir:*:*) printf 'Create a directory' ;;
+    mount:*:*) printf 'Mount a filesystem' ;;
+    umount:*:*) printf 'Unmount a filesystem' ;;
+    mkfs.btrfs:*:*) printf 'Format a Btrfs filesystem' ;;
+    chown:*:*) printf 'Change file owner/permissions' ;;
+    sed:*:*) printf 'Edit a file with sed' ;;
+    grub-install:*:*) printf 'Install GRUB to the EFI partition' ;;
+    grub-mkconfig:*:*) printf 'Generate the GRUB config' ;;
+    virsh:*:*) printf 'Change the libvirt configuration' ;;
+    testparm:*:*) printf 'Validate the Samba config' ;;
+    smbpasswd:*:*) printf 'Set a Samba password' ;;
+    ntfsfix:*:*) printf 'Fix NTFS partition flags/state' ;;
+    faillock:*:*) printf 'Reset the login lockout of a user' ;;
+    woeusb:*:*) printf 'Write a Windows ISO to the selected device' ;;
+    sh:*:*) printf 'Run a shell script' ;;
+    du:*:*) printf 'Calculate directory sizes' ;;
+    find:*:*) printf 'Search for files on the system' ;;
+    echo:*:*) printf 'Print text to the terminal' ;;
+    *) printf 'Run a command' ;;
   esac
 }
 
@@ -216,10 +216,10 @@ run() {
   local description command_text
   description="$(command_description "$@")"
   command_text="$(format_command "$@")"
-  printf '%bAcao:%b %s\n' "$ARCH_BLUE" "$RESET" "$description"
-  printf '%bComando:%b %s\n' "$ARCH_BLUE" "$RESET" "$command_text"
-  if ! confirm "Executar este comando?"; then
-    warn "Comando cancelado pelo usuario."
+  printf '%bAction:%b %s\n' "$ARCH_BLUE" "$RESET" "$description"
+  printf '%bCommand:%b %s\n' "$ARCH_BLUE" "$RESET" "$command_text"
+  if ! confirm "Run this command?"; then
+    warn "Command cancelled by the user."
     return 130
   fi
   printf '%b$%b ' "$ARCH_BLUE" "$RESET"
@@ -230,10 +230,10 @@ run() {
 
 run_shell() {
   local command="$1"
-  printf '%bAcao:%b Executar comando shell\n' "$ARCH_BLUE" "$RESET"
-  printf '%bComando:%b %s\n' "$ARCH_BLUE" "$RESET" "$command"
-  if ! confirm "Executar este comando?"; then
-    warn "Comando cancelado pelo usuario."
+  printf '%bAction:%b Run a shell command\n' "$ARCH_BLUE" "$RESET"
+  printf '%bCommand:%b %s\n' "$ARCH_BLUE" "$RESET" "$command"
+  if ! confirm "Run this command?"; then
+    warn "Command cancelled by the user."
     return 130
   fi
   printf '%b$%b %s\n' "$ARCH_BLUE" "$RESET" "$command"
@@ -260,7 +260,7 @@ aur_helper() {
 aur_install() {
   local helper
   if ! helper="$(aur_helper)"; then
-    fail "Nenhum AUR helper encontrado. Instale yay ou paru primeiro."
+    fail "No AUR helper found. Install yay or paru first."
     return 1
   fi
   run "$helper" -S --needed "$@"
@@ -268,7 +268,7 @@ aur_install() {
 
 flatpak_install() {
   if ! cmd_exists flatpak; then
-    fail "Flatpak nao esta instalado. Execute o setup de Flatpak primeiro."
+    fail "Flatpak is not installed. Run the Flatpak setup first."
     return 1
   fi
   run flatpak install -y flathub "$@"
@@ -281,9 +281,9 @@ service_state() {
     return 0
   fi
   if systemctl is-active --quiet "$service" 2>/dev/null; then
-    printf 'ativo'
+    printf 'active'
   elif systemctl is-enabled --quiet "$service" 2>/dev/null; then
-    printf 'inativo'
+    printf 'inactive'
   else
     printf 'off'
   fi
@@ -293,7 +293,7 @@ run_task() {
   local script="$1"
   shift || true
   if [[ ! -f "$script" ]]; then
-    fail "Script nao encontrado: $script"
+    fail "Script not found: $script"
     return 1
   fi
   bash "$script" "$@"
@@ -309,13 +309,13 @@ menu_item() {
 }
 
 menu_back() {
-  printf '  %b[%s]%b %s\n' "$MUTED" "0" "$RESET" "Voltar"
+  printf '  %b[%s]%b %s\n' "$MUTED" "0" "$RESET" "Back"
 }
 
 read_choice() {
   local var_name="${1:-choice}"
   local value
-  printf '\n%bEscolha:%b ' "$ARCH_BLUE" "$RESET"
+  printf '\n%bChoice:%b ' "$ARCH_BLUE" "$RESET"
   if ! read -rsn1 value; then
     value="q"
   fi
@@ -389,13 +389,13 @@ main_menu_grid() {
   col=$(((inner - 5) / 2))
 
   panel_top "MENU"
-  row="$(printf '%-*s  %s' "$col" "[1] Diagnosticos" "[2] Post Installation")"
+  row="$(printf '%-*s  %s' "$col" "[1] Diagnostics" "[2] Post Installation")"
   panel_line "$row"
   row="$(printf '%-*s  %s' "$col" "[3] Pkgs" "[4] Tweaks")"
   panel_line "$row"
   row="$(printf '%-*s  %s' "$col" "[5] Maintenance" "[6] Updates")"
   panel_line "$row"
   panel_blank
-  panel_line "[0] Sair"
+  panel_line "[0] Quit"
   panel_bottom
 }

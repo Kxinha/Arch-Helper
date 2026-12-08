@@ -6,7 +6,7 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "ZeroTier"
 
-if ! confirm "Instalar e habilitar zerotier-one?"; then
+if ! confirm "Install and enable zerotier-one?"; then
   exit 0
 fi
 
@@ -14,13 +14,13 @@ pacman_install zerotier-one
 need_sudo
 run sudo systemctl enable --now zerotier-one
 
-printf '%bCodigo da rede ZeroTier (vazio para pular join): %b' "$ARCH_BLUE" "$RESET"
+printf '%bZeroTier network ID (leave empty to skip joining): %b' "$ARCH_BLUE" "$RESET"
 read -r network_id
 if [[ -n "$network_id" ]]; then
   run sudo zerotier-cli join "$network_id"
 fi
 
-if cmd_exists firewall-cmd && confirm "Configurar firewalld para ZeroTier?"; then
+if cmd_exists firewall-cmd && confirm "Set up firewalld for ZeroTier?"; then
   ZT_IFACES="$(ip -o link show | awk -F': ' '$2 ~ /^zt/ {print $2}')"
   for iface in $ZT_IFACES; do
     run sudo firewall-cmd --zone=trusted --change-interface="$iface"
@@ -31,9 +31,9 @@ if cmd_exists firewall-cmd && confirm "Configurar firewalld para ZeroTier?"; the
     run sudo firewall-cmd --permanent --zone="$zone" --add-port=9993/udp
   done
   run sudo firewall-cmd --reload
-elif cmd_exists ufw && confirm "Configurar UFW para ZeroTier UDP 9993?"; then
+elif cmd_exists ufw && confirm "Set up UFW for ZeroTier UDP 9993?"; then
   run sudo ufw allow 9993/udp
   run sudo ufw reload
 fi
 
-ok "ZeroTier finalizado. Autorize o device no painel do ZeroTier se necessario."
+ok "ZeroTier done. Authorize the device in the ZeroTier dashboard if needed."

@@ -4,25 +4,25 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Diagnostico: Boot / EFI"
+title "Diagnostics: Boot / EFI"
 
-section "Mounts de boot"
+section "Boot mounts"
 for target in /boot /efi /boot/efi; do
   printf '%s\n' "$target"
-  findmnt "$target" 2>/dev/null || warn "$target nao montado"
+  findmnt "$target" 2>/dev/null || warn "$target not mounted"
   printf '\n'
 done
 
 section "Firmware"
 if [[ -d /sys/firmware/efi ]]; then
-  ok "Sistema inicializado em UEFI"
+  ok "System booted in UEFI mode"
 else
-  warn "Sistema aparenta estar em Legacy/BIOS ou /sys/firmware/efi indisponivel"
+  warn "System seems to be in Legacy/BIOS mode, or /sys/firmware/efi is unavailable"
 fi
 
-section "Bootloader detectado"
-[[ -d /boot/grub ]] && printf 'GRUB: /boot/grub encontrado\n'
-[[ -d /boot/loader ]] && printf 'systemd-boot/loader entries: /boot/loader encontrado\n'
+section "Detected bootloader"
+[[ -d /boot/grub ]] && printf 'GRUB: /boot/grub found\n'
+[[ -d /boot/loader ]] && printf 'systemd-boot/loader entries: /boot/loader found\n'
 for efi_dir in /boot/efi/EFI /efi/EFI; do
   if [[ -d "$efi_dir" ]]; then
     printf '%s:\n' "$efi_dir"
@@ -33,12 +33,12 @@ if cmd_exists bootctl; then
   bootctl status --no-pager 2>/dev/null || true
 fi
 
-section "Ordem UEFI"
+section "UEFI boot order"
 if cmd_exists efibootmgr; then
-  efibootmgr 2>/dev/null || warn "efibootmgr nao conseguiu ler a NVRAM"
+  efibootmgr 2>/dev/null || warn "efibootmgr could not read the NVRAM"
 else
-  warn "efibootmgr nao instalado"
+  warn "efibootmgr not installed"
 fi
 
-section "Cmdline do kernel"
-cat /proc/cmdline 2>/dev/null || warn "/proc/cmdline indisponivel"
+section "Kernel cmdline"
+cat /proc/cmdline 2>/dev/null || warn "/proc/cmdline unavailable"

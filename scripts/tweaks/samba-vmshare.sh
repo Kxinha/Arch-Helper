@@ -6,15 +6,15 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Samba vmshare"
 
-printf '%bUsuario Samba [%s]: %b' "$ARCH_BLUE" "$USER" "$RESET"
+printf '%bSamba user [%s]: %b' "$ARCH_BLUE" "$USER" "$RESET"
 read -r samba_user
 samba_user="${samba_user:-$USER}"
 
-printf '%bDiretorio do share [/srv/vmshare]: %b' "$ARCH_BLUE" "$RESET"
+printf '%bShare directory [/srv/vmshare]: %b' "$ARCH_BLUE" "$RESET"
 read -r share_dir
 share_dir="${share_dir:-/srv/vmshare}"
 
-if ! confirm "Instalar/configurar Samba para $share_dir com usuario $samba_user?"; then
+if ! confirm "Install/configure Samba for $share_dir with user $samba_user?"; then
   exit 0
 fi
 
@@ -36,7 +36,7 @@ EOF
 fi
 
 if sudo grep -q '^\[vmshare\]' "$conf"; then
-  warn "[vmshare] ja existe em $conf. Nao vou duplicar o bloco."
+  warn "[vmshare] already exists in $conf. Not adding it twice."
 else
   sudo tee -a "$conf" >/dev/null <<EOF
 
@@ -49,7 +49,7 @@ else
    create mask = 0664
    directory mask = 0775
 EOF
-  ok "Bloco [vmshare] adicionado em $conf"
+  ok "[vmshare] block added to $conf"
 fi
 
 run sudo testparm -s
@@ -58,6 +58,6 @@ run sudo systemctl restart smb
 run sudo systemctl enable smb
 
 section "Windows"
-info "No CMD do Windows:"
+info "In the Windows Command Prompt:"
 printf 'net use * /delete /y\n'
 printf 'net use Z: \\\\192.168.122.1\\vmshare /user:%s\n' "$samba_user"

@@ -6,42 +6,42 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Ventoy"
 
-warn "Este processo apaga o pendrive selecionado."
-section "Discos detectados"
+warn "This erases the selected USB drive."
+section "Detected disks"
 lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
 
-printf '%bDispositivo do pendrive, ex: /dev/sdb: %b' "$ARCH_BLUE" "$RESET"
+printf '%bUSB drive device, e.g. /dev/sdb: %b' "$ARCH_BLUE" "$RESET"
 read -r device
 if [[ ! "$device" =~ ^/dev/[a-zA-Z0-9]+$ ]]; then
-  fail "Dispositivo invalido. Use o disco inteiro, exemplo /dev/sdb, nao /dev/sdb1."
+  fail "Invalid device. Use the whole disk, e.g. /dev/sdb, not /dev/sdb1."
   exit 1
 fi
 if [[ ! -b "$device" ]]; then
-  fail "Dispositivo nao encontrado: $device"
+  fail "Device not found: $device"
   exit 1
 fi
 
-printf '%bVersao do Ventoy [1.1.11]: %b' "$ARCH_BLUE" "$RESET"
+printf '%bVentoy version [1.1.11]: %b' "$ARCH_BLUE" "$RESET"
 read -r version
 version="${version:-1.1.11}"
 
-printf '%bUsar GPT? [s/N]: %b' "$ARCH_BLUE" "$RESET"
+printf '%bUse GPT? [y/N]: %b' "$ARCH_BLUE" "$RESET"
 read -r use_gpt
-printf '%bHabilitar Secure Boot? [s/N]: %b' "$ARCH_BLUE" "$RESET"
+printf '%bEnable Secure Boot? [y/N]: %b' "$ARCH_BLUE" "$RESET"
 read -r use_secure
 
 flags=(-i)
-[[ "$use_gpt" == "s" || "$use_gpt" == "S" ]] && flags+=(-g)
-[[ "$use_secure" == "s" || "$use_secure" == "S" ]] && flags+=(-s)
+[[ "$use_gpt" == "y" || "$use_gpt" == "Y" ]] && flags+=(-g)
+[[ "$use_secure" == "y" || "$use_secure" == "Y" ]] && flags+=(-s)
 
-if ! confirm_phrase "VENTOY" "Digite VENTOY para instalar em $device e apagar o conteudo"; then
+if ! confirm_phrase "VENTOY" "Type VENTOY to install it on $device and erase its contents"; then
   exit 0
 fi
 
 need_sudo
 need_cmd tar
 if ! cmd_exists wget && ! cmd_exists curl; then
-  fail "Instale wget ou curl para baixar o Ventoy."
+  fail "Install wget or curl to download Ventoy."
   exit 1
 fi
 
@@ -57,13 +57,13 @@ if [[ ! -f "$archive" ]]; then
     run curl -L -o "$archive" "$url"
   fi
 else
-  ok "Arquivo ja existe: $archive"
+  ok "File already exists: $archive"
 fi
 
 run tar -xzf "$archive" -C "$workdir"
 ventoy_dir="$workdir/ventoy-$version"
 if [[ ! -x "$ventoy_dir/Ventoy2Disk.sh" && ! -f "$ventoy_dir/Ventoy2Disk.sh" ]]; then
-  fail "Script Ventoy2Disk.sh nao encontrado em $ventoy_dir"
+  fail "Ventoy2Disk.sh not found in $ventoy_dir"
   exit 1
 fi
 

@@ -4,12 +4,12 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Diagnostico: Rede"
+title "Diagnostics: Network"
 
 section "IP"
 ip -brief address 2>/dev/null || hostname -I 2>/dev/null || true
 
-section "Rota default"
+section "Default route"
 ip route show default 2>/dev/null || true
 
 section "DNS"
@@ -23,10 +23,10 @@ fi
 section "NetworkManager"
 if cmd_exists nmcli; then
   nmcli general status
-  printf '\nDispositivos:\n'
+  printf '\nDevices:\n'
   nmcli device status
-  printf '\nConexoes:\n'
+  printf '\nConnections:\n'
   nmcli connection show --active
 else
-  warn "nmcli nao encontrado"
+  warn "nmcli not found"
 fi

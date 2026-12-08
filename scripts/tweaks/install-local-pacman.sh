@@ -4,13 +4,13 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Instalar pacote local .pacman"
+title "Install a local .pacman package"
 
-printf '%bCaminho do pacote local: %b' "$ARCH_BLUE" "$RESET"
+printf '%bPath to the local package: %b' "$ARCH_BLUE" "$RESET"
 read -r pkg_file
-[[ -f "$pkg_file" ]] || { fail "Arquivo nao encontrado: $pkg_file"; exit 1; }
+[[ -f "$pkg_file" ]] || { fail "File not found: $pkg_file"; exit 1; }
 
-if confirm "Instalar $pkg_file com pacman -U?"; then
+if confirm "Install $pkg_file with pacman -U?"; then
   need_sudo
   run sudo pacman -U "$pkg_file"
 fi

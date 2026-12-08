@@ -6,12 +6,12 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Kernels"
 
-section "Kernel em uso"
+section "Running kernel"
 uname -sr
 
-section "Pacotes relacionados a linux"
+section "Packages related to linux"
 if cmd_exists pacman; then
   pacman -Q | grep linux || true
 else
-  warn "pacman nao encontrado"
+  warn "pacman not found"
 fi

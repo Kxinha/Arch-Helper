@@ -8,21 +8,21 @@ run_and_pause() {
   local script="$1"
   clear_screen
   if ! run_task "$script"; then
-    fail "Script finalizou com erro: $script"
+    fail "Script finished with an error: $script"
   fi
   pause
 }
 
 while true; do
-  menu_header "Diagnosticos detalhados"
-  menu_item 1 "Sistema: hostname, kernel, uptime, sessao grafica, KDE/Plasma"
-  menu_item 2 "Boot / EFI: mounts, bootloader, ordem UEFI, cmdline"
-  menu_item 3 "Disco: lsblk, df, inode, fstab"
-  menu_item 4 "Pacotes: pacman, explicitos, dependencias, orfaos, foreign"
+  menu_header "Detailed diagnostics"
+  menu_item 1 "System: hostname, kernel, uptime, graphical session, KDE/Plasma"
+  menu_item 2 "Boot / EFI: mounts, bootloader, UEFI boot order, cmdline"
+  menu_item 3 "Disk: lsblk, df, inodes, fstab"
+  menu_item 4 "Packages: pacman, explicit, dependencies, orphans, foreign"
   menu_item 5 "Flatpak / AUR: remotes, apps, yay, paru"
-  menu_item 6 "Kernel / NVIDIA: kernels, modulo, nvidia-smi, GPU PCI"
-  menu_item 7 "Servicos criticos"
-  menu_item 8 "Rede"
+  menu_item 6 "Kernel / NVIDIA: kernels, module, nvidia-smi, PCI GPU"
+  menu_item 7 "Critical services"
+  menu_item 8 "Network"
   menu_item 9 "Boot performance"
   menu_back
   read_choice choice
@@ -38,6 +38,6 @@ while true; do
     8) run_and_pause "$ROOT_DIR/scripts/diagnostics/network.sh" ;;
     9) run_and_pause "$ROOT_DIR/scripts/diagnostics/boot-performance.sh" ;;
     0|q|Q) exit 0 ;;
-    *) warn "Opcao invalida"; pause ;;
+    *) warn "Invalid option"; pause ;;
   esac
 done

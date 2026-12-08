@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Gwenview"
 
-if confirm "Instalar gwenview?"; then
+if confirm "Install gwenview?"; then
   pacman_install gwenview
 fi

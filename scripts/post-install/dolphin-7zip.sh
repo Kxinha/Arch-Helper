@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Dolphin/Ark: 7zip"
 
-if confirm "Instalar p7zip, ark e kde-cli-tools?"; then
+if confirm "Install p7zip, ark and kde-cli-tools?"; then
   pacman_install p7zip ark kde-cli-tools
 fi

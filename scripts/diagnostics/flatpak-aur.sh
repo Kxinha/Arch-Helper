@@ -4,30 +4,30 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Diagnostico: Flatpak / AUR"
+title "Diagnostics: Flatpak / AUR"
 
 section "Flatpak"
 if cmd_exists flatpak; then
-  ok "flatpak instalado"
+  ok "flatpak installed"
   printf '\nRemotes:\n'
   flatpak remotes 2>/dev/null || true
   printf '\nApps:\n'
   flatpak list --app 2>/dev/null || true
 else
-  warn "flatpak nao instalado"
+  warn "flatpak not installed"
 fi
 
 section "AUR helpers"
 if cmd_exists yay; then
-  ok "yay instalado: $(command -v yay)"
+  ok "yay installed: $(command -v yay)"
   yay --version | head -n 1 || true
 else
-  warn "yay nao instalado"
+  warn "yay not installed"
 fi
 
 if cmd_exists paru; then
-  ok "paru instalado: $(command -v paru)"
+  ok "paru installed: $(command -v paru)"
   paru --version | head -n 1 || true
 else
-  warn "paru nao instalado"
+  warn "paru not installed"
 fi
