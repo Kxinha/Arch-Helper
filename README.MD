@@ -1,55 +1,46 @@
-![Texto alternativo](https://i.ibb.co/Ng3PHPp2/image.png)
+# Arch-Helper
 
-## Requisitos 🚨
+![Arch-Helper main screen](https://i.ibb.co/Ng3PHPp2/image.png)
 
- Esse script ele e um ponto de partida, ou seja, ele se baseia do fato de voce ja ter instalado o Arch em seu computador
- com KDE e no momento da instalacao ter selecionado os drivers da Nvidia/AMD/Intel.
+Post-install, diagnostics and maintenance toolbox for Arch Linux with KDE Plasma.
 
-## Como utilizar❓
-**Basta copiar e colar o comando abaixo:**  
-   - Terminal: 🚀
-     ```
-     curl -fsSL https://raw.githubusercontent.com/gabrielmf1998/Arch-Helper/main/ArchHelper.sh | bash
-     ```
+## Requirements 🚨
 
+Arch-Helper is a starting point: it assumes you have already installed Arch with KDE and picked your NVIDIA/AMD/Intel drivers during installation.
 
-## Porque foi criado❓
+## How to use ❓
+**Copy and paste this command into a terminal:** 🚀
+```
+curl -fsSL https://raw.githubusercontent.com/Kxinha/Arch-Helper/main/ArchHelper.sh | bash
+```
 
+## Why it exists ❓
 
-Com cada vez mais usuarios saindo do Windows e querendo ir para uma distro leve como o Arch, nasceu o **ArchHelper**.
+More and more people are leaving Windows for a lean distro like Arch, and that is how **ArchHelper** was born.
 
-  O projeto foi criado por amor ao Arch Linux e pela vontade de ajudar quem ainda nao migrou, ou quem
-  acabou de instalar Linux e se sente perdido nos primeiros passos. A ideia e dar um ponto de partida
-  simples, visual e direto, sem esconder o que esta acontecendo por baixo do sistema.
+It comes from love for Arch Linux and a wish to help people who haven't switched yet, or who just installed Linux and feel lost in the first steps. The idea is a simple, visual and direct starting point that never hides what is happening underneath.
 
-  O ArchHelper nao tenta transformar Linux em Windows. Ele tenta mostrar que Linux pode ser entendido,
-  ajustado e usado com seguranca, mesmo por quem ainda nao tem experiencia com terminal.
+ArchHelper doesn't try to turn Linux into Windows. It tries to show that Linux can be understood, tuned and used safely, even without terminal experience.
 
-  ## O que ele consegue fazer❓
+## What can it do ❓
 
-  Logo na tela inicial, o ArchHelper mostra um resumo do estado atual do sistema:
+The home screen shows a summary of the current system:
 
-  - distro, host, kernel em uso e uptime
-  - sessao grafica, KDE/Plasma, IPv4 e IPv6 local
-  - discos detectados, uso da particao raiz e pacotes instalados
-  - pacotes AUR/foreign, pacotes orfaos e helpers como yay/paru
-  - bootloader, EFI, tempo de boot e servicos importantes
-  - status de SSH, Flatpak e GPU
+- distro, host, running kernel and uptime
+- graphical session, KDE/Plasma, local IPv4 and IPv6
+- detected disks, root partition usage and installed packages
+- AUR/foreign packages, orphan packages and helpers like yay/paru
+- bootloader, EFI, boot time and important services
+- SSH, Flatpak and GPU status
 
-  Nos menus, ele oferece funcoes para pos-instalacao, diagnostico, programas, rede, tweaks e manutencao.
-  Tambem ajuda em tarefas comuns como instalar codecs, ajustar PipeWire, configurar Fastfetch, instalar
-  programas populares, liberar firewall, configurar ZeroTier, corrigir problemas do KDE, restaurar GRUB,
-  corrigir NTFS dirty, configurar IP fixo ou DHCP e manter o sistema atualizado.
+Its menus cover post-install, diagnostics, programs, network, tweaks and maintenance. It also helps with common tasks: installing codecs, tuning PipeWire, setting up Fastfetch, installing popular apps, opening firewall ports, configuring ZeroTier, fixing KDE issues, restoring GRUB, fixing dirty NTFS volumes, setting a static IP or DHCP, and keeping the system up to date.
 
-  Antes de executar comandos que alteram o sistema, o ArchHelper mostra o que sera feito, mostra o comando
-  exato e pede confirmacao. Assim o usuario nao apenas clica e espera: ele aprende o que esta sendo
-  feito.
+Before running anything that changes the system, ArchHelper shows what it will do and the exact command, and asks for confirmation. You don't just click and wait: you learn what is being done.
 
-  ## Por que Arch❓
+## Why Arch ❓
 
-  O foco principal e Arch Linux porque Arch representa liberdade, controle e aprendizado. Para quem vem
-  do Windows, isso pode parecer dificil no inicio, mas tambem e uma das melhores formas de entender Linux
-  de verdade.
+Arch stands for freedom, control and learning. Coming from Windows it can look hard at first, but it is also one of the best ways to really understand Linux.
 
-  O ArchHelper existe para diminuir essa barreira inicial. Ele organiza tarefas importantes, mostra
-  informacoes essenciais do sistema e ajuda o usuario a ganhar confianca para continuar usando Linux.
+ArchHelper exists to lower that initial barrier: it organizes important tasks, shows essential system information and helps you gain the confidence to keep using Linux.
+
+Note: the script's menus are currently in Portuguese.
