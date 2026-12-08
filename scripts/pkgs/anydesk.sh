@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "AnyDesk"
 
-if confirm "Instalar com.anydesk.Anydesk via Flathub?"; then
+if confirm "Install com.anydesk.Anydesk from Flathub?"; then
   flatpak_install com.anydesk.Anydesk
 fi

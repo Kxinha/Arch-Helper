@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Octopi"
 
-if confirm "Instalar octopi via AUR helper?"; then
+if confirm "Install octopi with the AUR helper?"; then
   aur_install octopi
 fi

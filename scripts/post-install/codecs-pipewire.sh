@@ -35,7 +35,7 @@ optional_vlc_plugins=(
   vlc-plugins-video-output
 )
 
-if ! confirm "Instalar codecs, PipeWire e ferramentas de audio/video?"; then
+if ! confirm "Install codecs, PipeWire and audio/video tools?"; then
   exit 0
 fi
 
@@ -48,11 +48,11 @@ for pkg in "${optional_vlc_plugins[@]}"; do
   fi
 done
 if ((${#available_optional[@]} > 0)); then
-  info "Instalando plugins VLC disponiveis no repositorio atual."
+  info "Installing the VLC plugins available in the current repositories."
   pacman_install "${available_optional[@]}"
 fi
 
-section "Config PipeWire 48 kHz"
+section "PipeWire 48 kHz config"
 mkdir -p "$HOME/.config/pipewire/pipewire.conf.d"
 config="$HOME/.config/pipewire/pipewire.conf.d/10-sample-rate.conf"
 if [[ -f "$config" ]]; then
@@ -65,5 +65,5 @@ context.properties = {
     default.clock.allowed-rates = [ 48000 ]
 }
 EOF
-ok "Config escrita em $config"
-warn "Reinicie o computador depois para aplicar tudo."
+ok "Config written to $config"
+warn "Reboot afterwards to apply everything."

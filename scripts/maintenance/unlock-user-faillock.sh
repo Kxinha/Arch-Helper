@@ -4,13 +4,13 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Desbloquear usuario por failed pass"
+title "Unlock a user locked out by failed passwords"
 
-printf '%bUsuario [%s]: %b' "$ARCH_BLUE" "$USER" "$RESET"
+printf '%bUser [%s]: %b' "$ARCH_BLUE" "$USER" "$RESET"
 read -r target_user
 target_user="${target_user:-$USER}"
 
-if confirm "Resetar faillock do usuario $target_user?"; then
+if confirm "Reset faillock for user $target_user?"; then
   need_sudo
   run sudo faillock --user "$target_user" --reset
 fi

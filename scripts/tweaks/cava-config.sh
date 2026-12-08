@@ -4,7 +4,7 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Editar config do Cava"
+title "Edit the Cava config"
 
 mkdir -p "$HOME/.config/cava"
 config="$HOME/.config/cava/config"
@@ -15,7 +15,7 @@ if [[ -z "$editor" ]]; then
   elif cmd_exists vim; then
     editor="vim"
   else
-    fail "Nenhum editor encontrado. Defina EDITOR ou instale nano/vim."
+    fail "No editor found. Set EDITOR or install nano/vim."
     exit 1
   fi
 fi

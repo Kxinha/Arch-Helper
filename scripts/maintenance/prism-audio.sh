@@ -4,7 +4,7 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "PrismLauncher: audio robotizado"
+title "PrismLauncher: robotic audio"
 
 config="$HOME/.alsoftrc"
 if [[ -f "$config" ]]; then
@@ -12,10 +12,10 @@ if [[ -f "$config" ]]; then
   run cp "$config" "$backup"
 fi
 
-if confirm "Forcar OpenAL/PrismLauncher a usar PulseAudio sobre PipeWire?"; then
+if confirm "Force OpenAL/PrismLauncher to use PulseAudio on top of PipeWire?"; then
   cat > "$config" <<'EOF'
 drivers=pulse
 EOF
-  ok "Config escrita em $config"
-  info "Para testar uma execucao isolada: ALSOFT_DRIVERS=pulse prismlauncher"
+  ok "Config written to $config"
+  info "To test a single run: ALSOFT_DRIVERS=pulse prismlauncher"
 fi

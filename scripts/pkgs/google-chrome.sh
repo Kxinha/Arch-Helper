@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Google Chrome"
 
-if confirm "Instalar google-chrome via AUR helper?"; then
+if confirm "Install google-chrome with the AUR helper?"; then
   aur_install google-chrome
 fi

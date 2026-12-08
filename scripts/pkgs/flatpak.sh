@@ -6,11 +6,11 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Flatpak"
 
-if ! confirm "Instalar flatpak, flatpak-kcm e adicionar Flathub?"; then
+if ! confirm "Install flatpak and flatpak-kcm, and add Flathub?"; then
   exit 0
 fi
 
 pacman_install flatpak flatpak-kcm
 need_sudo
 run sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-ok "Flatpak configurado."
+ok "Flatpak configured."

@@ -4,16 +4,16 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Restaurar GRUB UEFI limpo"
+title "Restore a clean UEFI GRUB"
 
-warn "Este script reinstala o GRUB em UEFI usando /boot/efi e remove /boot/grub antes de recriar."
-warn "Nao execute se seu sistema nao usa GRUB UEFI em /boot/efi."
+warn "This script reinstalls GRUB in UEFI mode using /boot/efi, and removes /boot/grub before recreating it."
+warn "Do not run it if your system does not use UEFI GRUB on /boot/efi."
 
-section "Estado atual"
+section "Current state"
 findmnt /boot /boot/efi 2>/dev/null || true
-[[ -d /sys/firmware/efi ]] && ok "UEFI detectado" || warn "UEFI nao detectado"
+[[ -d /sys/firmware/efi ]] && ok "UEFI detected" || warn "UEFI not detected"
 
-if ! confirm_phrase "REINSTALAR GRUB" "Digite REINSTALAR GRUB para continuar"; then
+if ! confirm_phrase "REINSTALL GRUB" "Type REINSTALL GRUB to continue"; then
   exit 0
 fi
 
@@ -34,8 +34,8 @@ run sudo mkdir -p /boot/grub
 run sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB --recheck
 run sudo grub-mkconfig -o /boot/grub/grub.cfg
 
-section "Verificacao de tema/background"
+section "Theme/background check"
 sudo grep -Ei "theme|background|minecraft" /etc/default/grub /boot/grub/grub.cfg || true
 
-ok "Backup mantido em /root/grub-backup"
-warn "Reinicie quando estiver pronto para validar o GRUB."
+ok "Backup kept in /root/grub-backup"
+warn "Reboot when you are ready to check GRUB."

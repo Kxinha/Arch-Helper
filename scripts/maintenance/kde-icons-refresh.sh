@@ -4,9 +4,9 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Recriar cache de icones KDE"
+title "Rebuild the KDE icon cache"
 
-if ! confirm "Limpar caches de icones/thumbnails e reiniciar plasmashell?"; then
+if ! confirm "Clear the icon/thumbnail caches and restart plasmashell?"; then
   exit 0
 fi
 
@@ -20,7 +20,7 @@ if cmd_exists kbuildsycoca6; then
 elif cmd_exists kbuildsycoca5; then
   run kbuildsycoca5 --noincremental
 else
-  warn "kbuildsycoca nao encontrado"
+  warn "kbuildsycoca not found"
 fi
 
 if cmd_exists kquitapp6; then
@@ -29,4 +29,4 @@ else
   killall plasmashell 2>/dev/null || true
 fi
 nohup plasmashell --replace >/dev/null 2>&1 &
-ok "Caches recriados e plasmashell reiniciado."
+ok "Caches rebuilt and plasmashell restarted."

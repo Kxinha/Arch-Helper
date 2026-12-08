@@ -4,21 +4,21 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Formatar SSD/HD em Btrfs"
+title "Format an SSD/HDD as Btrfs"
 
-warn "Isto apaga todos os dados da particao escolhida."
-section "Discos detectados"
+warn "This erases all data on the chosen partition."
+section "Detected disks"
 lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL
 
-printf '%bParticao para formatar, ex: /dev/sda3: %b' "$ARCH_BLUE" "$RESET"
+printf '%bPartition to format, e.g. /dev/sda3: %b' "$ARCH_BLUE" "$RESET"
 read -r part
-[[ -b "$part" ]] || { fail "Particao nao encontrada: $part"; exit 1; }
+[[ -b "$part" ]] || { fail "Partition not found: $part"; exit 1; }
 
-printf '%bLabel do filesystem [Arquivos]: %b' "$ARCH_BLUE" "$RESET"
+printf '%bFilesystem label [Files]: %b' "$ARCH_BLUE" "$RESET"
 read -r label
-label="${label:-Arquivos}"
+label="${label:-Files}"
 
-if ! confirm_phrase "FORMATAR" "Digite FORMATAR para apagar $part e criar Btrfs"; then
+if ! confirm_phrase "FORMAT" "Type FORMAT to erase $part and create Btrfs"; then
   exit 0
 fi
 
@@ -29,4 +29,4 @@ run sudo mkfs.btrfs -f -L "$label" "$part"
 run sudo mount "$part" /mnt
 run sudo chown -R "$USER:$USER" /mnt
 run sudo umount "$part"
-ok "$part formatado como Btrfs com label $label"
+ok "$part formatted as Btrfs with label $label"

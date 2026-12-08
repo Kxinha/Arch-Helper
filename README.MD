@@ -42,5 +42,3 @@ Before running anything that changes the system, ArchHelper shows what it will d
 Arch stands for freedom, control and learning. Coming from Windows it can look hard at first, but it is also one of the best ways to really understand Linux.
 
 ArchHelper exists to lower that initial barrier: it organizes important tasks, shows essential system information and helps you gain the confidence to keep using Linux.
-
-Note: the script's menus are currently in Portuguese.

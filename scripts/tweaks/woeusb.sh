@@ -6,22 +6,22 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "WoeUSB"
 
-if confirm "Instalar woeusb-ng via AUR helper?"; then
+if confirm "Install woeusb-ng with the AUR helper?"; then
   aur_install woeusb-ng
 fi
 
-section "Discos detectados"
+section "Detected disks"
 lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
 
-printf '%bCaminho da ISO Windows: %b' "$ARCH_BLUE" "$RESET"
+printf '%bPath to the Windows ISO: %b' "$ARCH_BLUE" "$RESET"
 read -r iso
-[[ -f "$iso" ]] || { fail "ISO nao encontrada: $iso"; exit 1; }
+[[ -f "$iso" ]] || { fail "ISO not found: $iso"; exit 1; }
 
-printf '%bDispositivo destino, ex: /dev/sdb: %b' "$ARCH_BLUE" "$RESET"
+printf '%bTarget device, e.g. /dev/sdb: %b' "$ARCH_BLUE" "$RESET"
 read -r device
-[[ -b "$device" ]] || { fail "Dispositivo nao encontrado: $device"; exit 1; }
+[[ -b "$device" ]] || { fail "Device not found: $device"; exit 1; }
 
-if ! confirm_phrase "WOEUSB" "Digite WOEUSB para apagar $device e gravar a ISO"; then
+if ! confirm_phrase "WOEUSB" "Type WOEUSB to erase $device and write the ISO"; then
   exit 0
 fi
 

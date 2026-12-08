@@ -4,7 +4,7 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Diagnostico: Sistema"
+title "Diagnostics: System"
 
 section "Host"
 hostnamectl 2>/dev/null || cat /proc/sys/kernel/hostname 2>/dev/null || true
@@ -15,7 +15,7 @@ uname -a
 section "Uptime"
 uptime -p 2>/dev/null || uptime
 
-section "Sessao grafica"
+section "Graphical session"
 printf 'XDG_SESSION_TYPE=%s\n' "${XDG_SESSION_TYPE:-n/a}"
 printf 'XDG_CURRENT_DESKTOP=%s\n' "${XDG_CURRENT_DESKTOP:-n/a}"
 printf 'DESKTOP_SESSION=%s\n' "${DESKTOP_SESSION:-n/a}"
@@ -28,7 +28,7 @@ section "KDE / Plasma"
 if cmd_exists plasmashell; then
   plasmashell --version
 else
-  warn "plasmashell nao encontrado"
+  warn "plasmashell not found"
 fi
 if cmd_exists kf6-config; then
   kf6-config --version

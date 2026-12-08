@@ -6,7 +6,7 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Fastfetch"
 
-if ! confirm "Instalar fastfetch e aplicar config Arch?"; then
+if ! confirm "Install fastfetch and apply the Arch config?"; then
   exit 0
 fi
 
@@ -70,5 +70,5 @@ cat > "$config" <<'EOF'
 }
 EOF
 
-ok "Config escrita em $config"
+ok "Config written to $config"
 run fastfetch || true

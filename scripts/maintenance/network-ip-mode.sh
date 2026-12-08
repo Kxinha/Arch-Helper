@@ -42,49 +42,49 @@ active_connection() {
   nmcli -t -f NAME,DEVICE connection show --active 2>/dev/null | awk -F: '$2 != "" {print $1; exit}'
 }
 
-title "Rede: fixar IP ou DHCP"
+title "Network: static IP or DHCP"
 
 need_cmd nmcli
 
-section "Estado atual"
+section "Current state"
 run nmcli device status || true
 printf '\n'
 run nmcli connection show --active || true
 
 default_conn="$(active_connection || true)"
-printf '\n%bPerfil NetworkManager [%s]: %b' "$ARCH_BLUE" "${default_conn:-sem ativo}" "$RESET"
+printf '\n%bNetworkManager profile [%s]: %b' "$ARCH_BLUE" "${default_conn:-none active}" "$RESET"
 read -r conn
 conn="${conn:-$default_conn}"
 
 if [[ -z "$conn" ]]; then
-  fail "Informe um perfil NetworkManager valido."
+  fail "Enter a valid NetworkManager profile."
   exit 1
 fi
 
 printf '\n'
-menu_item 1 "Fixar IPv4 manual"
-menu_item 2 "Voltar IPv4 para DHCP"
+menu_item 1 "Set a static IPv4 address"
+menu_item 2 "Switch IPv4 back to DHCP"
 menu_back
 read_choice mode
 
 case "$mode" in
   1)
-    printf '%bIPv4 desejado, ex: 192.168.0.50: %b' "$ARCH_BLUE" "$RESET"
+    printf '%bIPv4 address, e.g. 192.168.0.50: %b' "$ARCH_BLUE" "$RESET"
     read -r ip
-    printf '%bMascara ou prefixo, ex: 255.255.255.0 ou 24: %b' "$ARCH_BLUE" "$RESET"
+    printf '%bNetmask or prefix, e.g. 255.255.255.0 or 24: %b' "$ARCH_BLUE" "$RESET"
     read -r mask
-    printf '%bGateway, ex: 192.168.0.1: %b' "$ARCH_BLUE" "$RESET"
+    printf '%bGateway, e.g. 192.168.0.1: %b' "$ARCH_BLUE" "$RESET"
     read -r gw
     printf '%bDNS [1.1.1.1 8.8.8.8]: %b' "$ARCH_BLUE" "$RESET"
     read -r dns
     dns="${dns:-1.1.1.1 8.8.8.8}"
 
     prefix="$(mask_to_prefix "$mask")" || {
-      fail "Mascara/prefixo invalido: $mask"
+      fail "Invalid netmask/prefix: $mask"
       exit 1
     }
 
-    if ! confirm "Aplicar IPv4 fixo $ip/$prefix gateway $gw no perfil \"$conn\"?"; then
+    if ! confirm "Apply static IPv4 $ip/$prefix with gateway $gw to profile \"$conn\"?"; then
       exit 0
     fi
 
@@ -98,7 +98,7 @@ case "$mode" in
     run nmcli connection up "$conn"
     ;;
   2)
-    if ! confirm "Voltar o perfil \"$conn\" para receber IPv4 via DHCP?"; then
+    if ! confirm "Switch profile \"$conn\" back to IPv4 via DHCP?"; then
       exit 0
     fi
 
@@ -115,12 +115,12 @@ case "$mode" in
     exit 0
     ;;
   *)
-    warn "Opcao invalida"
+    warn "Invalid option"
     exit 1
     ;;
 esac
 
-section "Rede apos ajuste"
+section "Network after the change"
 nmcli device status || true
 printf '\n'
 nmcli connection show --active || true

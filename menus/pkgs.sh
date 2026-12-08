@@ -8,7 +8,7 @@ run_and_pause() {
   local script="$1"
   clear_screen
   if ! run_task "$script"; then
-    fail "Script finalizou com erro: $script"
+    fail "Script finished with an error: $script"
   fi
   pause
 }
@@ -29,9 +29,9 @@ while true; do
   menu_item c "Roblox/Sober"
   menu_item d "VLC"
   menu_item e "Filelight KDE"
-  menu_item f "Hytale flatpak local"
-  menu_item g "Parsec cliente"
-  menu_item h "r2modman local"
+  menu_item f "Hytale (local flatpak)"
+  menu_item g "Parsec client"
+  menu_item h "r2modman (local package)"
   menu_item i "Gwenview"
   menu_item j "KDE Partition Manager"
   menu_item k "KVM/QEMU + virt-manager"
@@ -60,6 +60,6 @@ while true; do
     j|J) run_and_pause "$ROOT_DIR/scripts/pkgs/partitionmanager.sh" ;;
     k|K) run_and_pause "$ROOT_DIR/scripts/pkgs/kvm-qemu.sh" ;;
     0|q|Q) exit 0 ;;
-    *) warn "Opcao invalida"; pause ;;
+    *) warn "Invalid option"; pause ;;
   esac
 done

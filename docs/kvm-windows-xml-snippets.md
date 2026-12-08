@@ -1,6 +1,6 @@
 # KVM Windows XML Snippets
 
-Use estes blocos no XML da VM pelo `virsh edit NOME_DA_VM` ou pelo editor XML do virt-manager.
+Paste these blocks into the VM's XML with `virsh edit VM_NAME` or with the virt-manager XML editor.
 
 ## Intel CPU
 
@@ -71,7 +71,7 @@ Use estes blocos no XML da VM pelo `virsh edit NOME_DA_VM` ou pelo editor XML do
 </clock>
 ```
 
-## DHCP com UFW
+## DHCP with UFW
 
 ```bash
 sudo ufw allow in on virbr0

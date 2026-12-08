@@ -6,24 +6,24 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "kRDP"
 
-if confirm "Instalar krdp?"; then
+if confirm "Install krdp?"; then
   pacman_install krdp
 fi
 
-if cmd_exists firewall-cmd && confirm "Liberar RDP 3389/tcp no firewalld?"; then
+if cmd_exists firewall-cmd && confirm "Open RDP 3389/tcp in firewalld?"; then
   need_sudo
   for zone in $(sudo firewall-cmd --get-zones); do
     run sudo firewall-cmd --permanent --zone="$zone" --add-port=3389/tcp
   done
   run sudo firewall-cmd --reload
-elif cmd_exists ufw && confirm "Liberar RDP 3389/tcp no UFW?"; then
+elif cmd_exists ufw && confirm "Open RDP 3389/tcp in UFW?"; then
   need_sudo
   run sudo ufw allow 3389/tcp
   run sudo ufw reload
 fi
 
-if cmd_exists kcmshell6 && confirm "Abrir configuracao do kRDP no KDE?"; then
+if cmd_exists kcmshell6 && confirm "Open the kRDP settings in KDE?"; then
   run kcmshell6 kcm_krdpserver
 else
-  info "Abra Configuracoes do Sistema e procure por RDP ou Desktop Remoto."
+  info "Open System Settings and search for RDP or Remote Desktop."
 fi

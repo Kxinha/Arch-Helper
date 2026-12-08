@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "KDE Partition Manager"
 
-if confirm "Instalar partitionmanager?"; then
+if confirm "Install partitionmanager?"; then
   pacman_install partitionmanager
 fi

@@ -6,16 +6,16 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "r2modman"
 
-info "Baixe o pacote .pacman no GitHub do r2modmanPlus e informe o caminho aqui."
-printf '%bCaminho do r2modman-*.pacman: %b' "$ARCH_BLUE" "$RESET"
+info "Download the .pacman package from the r2modmanPlus GitHub page and enter its path here."
+printf '%bPath to r2modman-*.pacman: %b' "$ARCH_BLUE" "$RESET"
 read -r pkg_file
 
 if [[ ! -f "$pkg_file" ]]; then
-  fail "Arquivo nao encontrado: $pkg_file"
+  fail "File not found: $pkg_file"
   exit 1
 fi
 
-if ! confirm "Instalar dependencia http-parser e depois $pkg_file?"; then
+if ! confirm "Install the http-parser dependency and then $pkg_file?"; then
   exit 0
 fi
 

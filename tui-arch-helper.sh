@@ -24,7 +24,7 @@ main_menu() {
       5) run_task "$ROOT_DIR/menus/maintenance.sh" ;;
       6) run_task "$ROOT_DIR/menus/updates.sh" ;;
       0|q|Q) clear_screen; exit 0 ;;
-      *) warn "Opcao invalida"; pause ;;
+      *) warn "Invalid option"; pause ;;
     esac
   done
 }

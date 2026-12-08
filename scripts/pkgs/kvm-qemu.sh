@@ -6,7 +6,7 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "KVM/QEMU + virt-manager"
 
-if ! confirm "Instalar qemu, virt-manager, libvirt e configurar servicos?"; then
+if ! confirm "Install qemu, virt-manager and libvirt, and set up the services?"; then
   exit 0
 fi
 
@@ -15,10 +15,10 @@ need_sudo
 
 section "libvirt network backend"
 if [[ -f /etc/libvirt/network.conf ]] && sudo grep -qxF 'firewall_backend = "iptables"' /etc/libvirt/network.conf; then
-  ok "firewall_backend ja configurado"
+  ok "firewall_backend already set"
 else
   printf '%s\n' 'firewall_backend = "iptables"' | sudo tee -a /etc/libvirt/network.conf >/dev/null
-  ok "firewall_backend adicionado em /etc/libvirt/network.conf"
+  ok "firewall_backend added to /etc/libvirt/network.conf"
 fi
 
 run sudo usermod -aG libvirt "$USER"
@@ -29,7 +29,7 @@ run sudo virsh net-start default || true
 
 if cmd_exists ufw; then
   run sudo ufw route allow from 192.168.122.0/24 || true
-  if confirm "Aplicar tambem regras UFW in/out em virbr0 para DHCP de VM?"; then
+  if confirm "Also apply UFW in/out rules on virbr0 for VM DHCP?"; then
     run sudo ufw allow in on virbr0
     run sudo ufw allow out on virbr0
     run sudo ufw reload
@@ -37,8 +37,8 @@ if cmd_exists ufw; then
 fi
 
 section "VirtIO Windows"
-info "Drivers VirtIO: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/"
+info "VirtIO drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/"
 info "Windows 11 storage: LoadDriver > Virtio > virtstor > w11 > amd64"
 info "Windows 11 network: LoadDriver > Virtio > NetKVM > w11 > amd64"
-info "Snippets XML de CPU/Hyper-V: $ROOT_DIR/docs/kvm-windows-xml-snippets.md"
-warn "Faca logout/login para o grupo libvirt entrar em vigor."
+info "CPU/Hyper-V XML snippets: $ROOT_DIR/docs/kvm-windows-xml-snippets.md"
+warn "Log out and back in for the libvirt group to take effect."

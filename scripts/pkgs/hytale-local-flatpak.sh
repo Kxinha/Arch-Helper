@@ -4,17 +4,17 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 
-title "Hytale flatpak local"
+title "Hytale (local flatpak)"
 
 need_cmd flatpak
-printf '%bCaminho do arquivo .flatpak: %b' "$ARCH_BLUE" "$RESET"
+printf '%bPath to the .flatpak file: %b' "$ARCH_BLUE" "$RESET"
 read -r flatpak_file
 
 if [[ ! -f "$flatpak_file" ]]; then
-  fail "Arquivo nao encontrado: $flatpak_file"
+  fail "File not found: $flatpak_file"
   exit 1
 fi
 
-if confirm "Instalar $flatpak_file?"; then
+if confirm "Install $flatpak_file?"; then
   run flatpak install "$flatpak_file"
 fi

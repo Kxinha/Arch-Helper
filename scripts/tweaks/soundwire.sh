@@ -6,20 +6,20 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "SoundWire"
 
-if confirm "Instalar soundwire via AUR helper?"; then
+if confirm "Install soundwire with the AUR helper?"; then
   aur_install soundwire
 fi
 
-if confirm "Instalar dependencias PipeWire/PulseAudio?"; then
+if confirm "Install the PipeWire/PulseAudio dependencies?"; then
   pacman_install pipewire-pulse pipewire-alsa pavucontrol
 fi
 
-if cmd_exists ufw && confirm "Liberar portas SoundWire no UFW?"; then
+if cmd_exists ufw && confirm "Open the SoundWire ports in UFW?"; then
   need_sudo
   run sudo ufw allow 59011/udp
   run sudo ufw allow 59010/udp
   run sudo ufw reload
-elif cmd_exists firewall-cmd && confirm "Liberar portas SoundWire no firewalld?"; then
+elif cmd_exists firewall-cmd && confirm "Open the SoundWire ports in firewalld?"; then
   need_sudo
   for zone in $(sudo firewall-cmd --get-zones); do
     run sudo firewall-cmd --permanent --zone="$zone" --add-port=59011/udp
@@ -28,5 +28,5 @@ elif cmd_exists firewall-cmd && confirm "Liberar portas SoundWire no firewalld?"
   run sudo firewall-cmd --reload
 fi
 
-section "Servidor de audio"
-pactl info 2>/dev/null | grep "Server Name" || warn "pactl indisponivel"
+section "Audio server"
+pactl info 2>/dev/null | grep "Server Name" || warn "pactl unavailable"

@@ -8,21 +8,21 @@ run_and_pause() {
   local script="$1"
   clear_screen
   if ! run_task "$script"; then
-    fail "Script finalizou com erro: $script"
+    fail "Script finished with an error: $script"
   fi
   pause
 }
 
 while true; do
   menu_header "Maintenance"
-  menu_item 1 "PrismLauncher: corrigir audio robotizado"
-  menu_item 2 "Remover programa instalado fora do gerenciador"
-  menu_item 3 "Recriar cache de icones KDE"
-  menu_item 4 "Desbloquear usuario por failed pass"
+  menu_item 1 "PrismLauncher: fix robotic audio"
+  menu_item 2 "Remove a program installed outside the package manager"
+  menu_item 3 "Rebuild the KDE icon cache"
+  menu_item 4 "Unlock a user locked out by failed passwords"
   menu_item 5 "NTFS dirty: ntfsfix -d"
-  menu_item 6 "Restaurar GRUB UEFI limpo"
-  menu_item 7 "Vesktop: bloquear alteracao de volume do mic"
-  menu_item 8 "Rede: fixar IP ou voltar para DHCP"
+  menu_item 6 "Restore a clean UEFI GRUB"
+  menu_item 7 "Vesktop: stop it from changing the mic volume"
+  menu_item 8 "Network: set a static IP or go back to DHCP"
   menu_back
   read_choice choice
 
@@ -36,6 +36,6 @@ while true; do
     7) run_and_pause "$ROOT_DIR/scripts/maintenance/vesktop-mic-block.sh" ;;
     8) run_and_pause "$ROOT_DIR/scripts/maintenance/network-ip-mode.sh" ;;
     0|q|Q) exit 0 ;;
-    *) warn "Opcao invalida"; pause ;;
+    *) warn "Invalid option"; pause ;;
   esac
 done

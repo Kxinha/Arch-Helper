@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "VLC"
 
-if confirm "Instalar vlc?"; then
+if confirm "Install vlc?"; then
   pacman_install vlc
 fi

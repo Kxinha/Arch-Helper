@@ -8,23 +8,23 @@ run_and_pause() {
   local script="$1"
   clear_screen
   if ! run_task "$script"; then
-    fail "Script finalizou com erro: $script"
+    fail "Script finished with an error: $script"
   fi
   pause
 }
 
 while true; do
   menu_header "Tweaks"
-  menu_item 1 "Tmpfs: usar RAM como disco temporario"
-  menu_item 2 "Ventoy: criar pendrive bootavel"
-  menu_item 3 "WoeUSB: gravar ISO Windows"
-  menu_item 4 "Ver tamanho das pastas em /"
-  menu_item 5 "Instalar pacote .pacman local"
-  menu_item 6 "Formatar SSD/HD em Btrfs"
+  menu_item 1 "Tmpfs: use RAM as a temporary disk"
+  menu_item 2 "Ventoy: create a bootable USB drive"
+  menu_item 3 "WoeUSB: write a Windows ISO"
+  menu_item 4 "Show folder sizes in /"
+  menu_item 5 "Install a local .pacman package"
+  menu_item 6 "Format an SSD/HDD as Btrfs"
   menu_item 7 "SoundWire"
-  menu_item 8 "Editar config do Cava"
+  menu_item 8 "Edit the Cava config"
   menu_item 9 "kRDP: KDE via RDP"
-  menu_item a "Ver kernels instalados e em uso"
+  menu_item a "Show installed and running kernels"
   menu_item b "Samba vmshare"
   menu_back
   read_choice choice
@@ -42,6 +42,6 @@ while true; do
     a|A) run_and_pause "$ROOT_DIR/scripts/tweaks/kernels.sh" ;;
     b|B) run_and_pause "$ROOT_DIR/scripts/tweaks/samba-vmshare.sh" ;;
     0|q|Q) exit 0 ;;
-    *) warn "Opcao invalida"; pause ;;
+    *) warn "Invalid option"; pause ;;
   esac
 done

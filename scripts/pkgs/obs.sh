@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "OBS Studio"
 
-if confirm "Instalar obs-studio?"; then
+if confirm "Install obs-studio?"; then
   pacman_install obs-studio
 fi

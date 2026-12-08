@@ -6,6 +6,6 @@ source "$ROOT_DIR/lib/ui.sh"
 
 title "Filelight KDE"
 
-if confirm "Instalar filelight?"; then
+if confirm "Install filelight?"; then
   pacman_install filelight
 fi
