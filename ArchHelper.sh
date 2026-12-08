@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 APP_NAME="${ARCHHELPER_APP_NAME:-ArchHelper}"
-REPO_OWNER="${ARCHHELPER_REPO_OWNER:-gabrielmf1998}"
+REPO_OWNER="${ARCHHELPER_REPO_OWNER:-Kxinha}"
 REPO_NAME="${ARCHHELPER_REPO_NAME:-Arch-Helper}"
 BRANCH="${ARCHHELPER_BRANCH:-main}"
 ARCHIVE_URL="${ARCHHELPER_ARCHIVE_URL:-https://github.com/${REPO_OWNER}/${REPO_NAME}/archive/refs/heads/${BRANCH}.tar.gz}"
