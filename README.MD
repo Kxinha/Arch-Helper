@@ -14,6 +14,8 @@ Arch-Helper is a starting point: it assumes you have already installed Arch with
 curl -fsSL https://raw.githubusercontent.com/Kxinha/Arch-Helper/main/ArchHelper.sh | bash
 ```
 
+**To update it later**, open **Updates** and choose **Update ArchHelper itself**. It downloads the newest version, installs it and restarts. Running the command above again works too.
+
 ## Why it exists ❓
 
 More and more people are leaving Windows for a lean distro like Arch, and that is how **ArchHelper** was born.
