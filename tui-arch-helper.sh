@@ -5,9 +5,13 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$ROOT_DIR/lib/ui.sh"
 source "$ROOT_DIR/lib/summary.sh"
 
+rm -f "$ROOT_DIR/.restart"
+
 main_menu() {
   local choice
   while true; do
+    # Set by "Update ArchHelper itself": start over with the new files.
+    [[ -e "$ROOT_DIR/.restart" ]] && exec bash "$ROOT_DIR/tui-arch-helper.sh"
     clear_screen
     app_header
     printf '\n'
