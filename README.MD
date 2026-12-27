@@ -44,3 +44,9 @@ Before running anything that changes the system, ArchHelper shows what it will d
 Arch stands for freedom, control and learning. Coming from Windows it can look hard at first, but it is also one of the best ways to really understand Linux.
 
 ArchHelper exists to lower that initial barrier: it organizes important tasks, shows essential system information and helps you gain the confidence to keep using Linux.
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Copyright (C) 2026 Kxinha.
+
+You can use, change and share this project. If you share it, changed or not, the source code has to stay open under the same license, and the credit to Kxinha with the link to this repository has to stay. That credit is an additional term under section 7(b) of the GPL, written at the end of [LICENSE](LICENSE).
